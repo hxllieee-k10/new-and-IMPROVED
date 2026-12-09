@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A little memory — photobooth.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/shared.css">
+</head>
+
+<body>
+
+    <main class="shared-page">
+
+        <header class="shared-header">
+            <a href="../index.html" class="brand">
+                photo<span>booth.</span>
+            </a>
+            <p>PCGHS STEM CLUB</p>
+        </header>
+
+        <section class="shared-content">
+
+            <div id="loadingState" class="state-message">
+                <div class="loader"></div>
+                <p>Opening a little memory...</p>
+            </div>
+
+            <div id="errorState" class="state-message hidden">
+                <div class="error-icon">♡</div>
+                <h1>Memory unavailable.</h1>
+                <p id="errorMessage">
+                    This photostrip may no longer be available.
+                </p>
+                <a href="../index.html" class="home-button">
+                    Back to photobooth
+                </a>
+            </div>
+
+            <div id="photoState" class="photo-state hidden">
+
+                <div class="photo-heading">
+                    <span>A LITTLE MEMORY</span>
+                    <p>Someone wanted to share this with you.</p>
+                </div>
+
+              <div class="shared-photo-card">
+    <img
+        id="sharedImage"
+        src=""
+        alt="Shared photobooth photostrip"
+    >
+
+    <p id="sharedCaption" class="shared-caption hidden"></p>
+</div>
+
+<button id="saveSharedPhoto" class="save-shared-button" type="button">
+    <span></span> Save memory
+</button>
+
+                <p class="shared-footer">
+                    made with photobooth.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/shared.js"></script>
+
+</body>
+</html>

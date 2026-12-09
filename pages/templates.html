@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Up Your Photobooth</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/templates.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body class="templates-page">
+
+    <!-- NAVIGATION -->
+
+<header class="navbar">
+    <a href="../index.html" class="logo">
+        photo<span>booth.</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="templates.html" class="nav-link active">Setup</a>
+        <a href="studio.html" class="nav-link">Studio</a>
+        <a href="gallery.html" class="nav-link">Wall</a>
+    </nav>
+</header>
+
+
+<main class="setup-main">
+    <section class="setup-heading">
+        <p class="eyebrow">PCGHS STEM CLUB PHOTOBOOTH</p>
+        <h1>Let's set up your <span>strip.</span></h1>
+        <p>Choose your photo arrangement and give it a little personality.</p>
+    </section>
+
+    <div class="setup-workspace">
+        <section class="setup-options">
+
+            <section class="setup-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="step-number">01</span>
+                        <h2>Choose your layout</h2>
+                        <p>How many photo frames do you want?</p>
+                    </div>
+                    <span class="selection-label" id="layoutSelectionLabel">3 frames selected</span>
+                </div>
+
+                <div class="layout-grid" id="layoutGrid"></div>
+            </section>
+
+            <section class="setup-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="step-number">02</span>
+                        <h2>Choose your template</h2>
+                        <p>Pick the style of your photobooth strip.</p>
+                    </div>
+                    <span class="selection-label" id="templateSelectionLabel">Vintage Beige</span>
+                </div>
+
+                <div class="template-grid" id="templateGrid"></div>
+            </section>
+
+        </section>
+
+        <aside class="setup-preview-panel">
+            <div class="preview-panel-heading">
+                <div>
+                    <span class="eyebrow">YOUR DESIGN</span>
+                    <h2>Preview</h2>
+                </div>
+                <span class="preview-live">LIVE PREVIEW</span>
+            </div>
+
+            <div class="preview-stage">
+                <div id="setupPreview" class="setup-preview theme-vintage">
+                    <div class="preview-brand">PCGHS STEM CLUB</div>
+                    <div class="preview-photos" id="previewPhotos"></div>
+                    <div class="preview-caption">caption</div>
+                </div>
+            </div>
+
+            <div class="preview-details">
+                <div>
+                    <span>LAYOUT</span>
+                    <strong id="previewLayoutName">Classic 3</strong>
+                </div>
+                <div>
+                    <span>TEMPLATE</span>
+                    <strong id="previewTemplateName">Vintage Beige</strong>
+                </div>
+            </div>
+
+            <button id="startButton" class="start-button" type="button">
+                Continue to Camera <span>→</span>
+            </button>
+
+            <p class="preview-note">You'll take two shots for every frame.</p>
+        </aside>
+    </div>
+</main>
+
+<script src="../js/templates.js"></script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Studio — photobooth.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/studio.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            photo<span>booth.</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="templates.html" class="nav-link">Setup</a>
+            <a href="studio.html" class="nav-link active">Studio</a>
+            <a href="gallery.html" class="nav-link">Wall</a>
+        </nav>
+    </header>
+
+
+    <main class="studio-page">
+
+        <section class="studio-heading">
+            <div>
+                <span class="section-label">YOUR PERSONAL PHOTO STUDIO</span>
+
+                <h1>
+                    Ready, <em>set, capture.</em>
+                </h1>
+
+                <p>
+                    Two shots for every frame. Choose your favourite
+                    from each pair in the next step.
+                </p>
+            </div>
+
+            <div class="session-status">
+                <span class="status-dot"></span>
+                <span id="cameraStatus">Camera not connected</span>
+            </div>
+        </section>
+
+
+        <section class="studio-layout">
+
+            <div class="camera-section">
+
+                <div class="camera-toolbar">
+                    <div class="camera-toolbar-title">
+                        <span class="live-indicator"></span>
+                        CAMERA PREVIEW
+                    </div>
+
+                    <button
+                        class="icon-button"
+                        id="flipCamera"
+                        title="Switch camera"
+                        aria-label="Switch camera">
+                        ↻
+                    </button>
+                </div>
+
+
+                <div class="camera-frame orientation-landscape" id="cameraFrame">
+
+                    <video
+                        id="cameraVideo"
+                        autoplay
+                        playsinline
+                        muted>
+                    </video>
+
+                    <canvas id="captureCanvas" hidden></canvas>
+
+
+                    <div class="camera-placeholder" id="cameraPlaceholder">
+
+                        <h3>Your camera is waiting.</h3>
+
+                        <p>
+                            Allow camera access to start your
+                            photobooth session.
+                        </p>
+
+                        <button class="button-primary" id="startCamera">
+                            Enable camera
+                        </button>
+
+                    </div>
+
+
+                    <div class="camera-overlay">
+                        <div class="camera-corner top-left"></div>
+                        <div class="camera-corner top-right"></div>
+                        <div class="camera-corner bottom-left"></div>
+                        <div class="camera-corner bottom-right"></div>
+                    </div>
+
+
+                    <div class="countdown-overlay" id="countdownOverlay">
+                        <span id="countdownNumber">3</span>
+                    </div>
+
+
+                    <div class="camera-flash" id="cameraFlash"></div>
+
+
+                    <div class="camera-bottom-label">
+                        <span>PHOTOBOOTH STUDIO</span>
+                        <span id="cameraResolution">-- × --</span>
+                    </div>
+
+                </div>
+
+
+                <div class="camera-controls">
+
+                    <div class="control-group">
+                        <label for="countdownSelect">COUNTDOWN</label>
+
+                        <select id="countdownSelect">
+                            <option value="0">Off</option>
+                            <option value="3" selected>3 seconds</option>
+                            <option value="5">5 seconds</option>
+                            <option value="10">10 seconds</option>
+                        </select>
+                    </div>
+
+
+                    <button
+                        class="capture-button"
+                        id="captureButton"
+                        disabled>
+                        <span class="capture-inner"></span>
+                    </button>
+
+
+                    <div class="control-group photo-count">
+                        <span class="photo-count-number" id="photoCount">
+                            00
+                        </span>
+
+                        <span class="photo-count-label">
+                            PHOTOS TAKEN
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="camera-hint" id="captureInstruction">
+                     Position yourself and press the capture button.
+                </div>
+
+            </div>
+
+
+            <aside class="studio-sidebar">
+
+
+                <!-- SESSION PROGRESS -->
+
+                <section class="session-progress-card">
+
+                    <div class="session-progress-top">
+
+                        <div>
+                            <span class="section-label">YOUR PHOTO SESSION</span>
+                            <h3 id="sessionLayoutName">Loading your layout...</h3>
+                        </div>
+
+                        <span
+                            class="session-progress-count"
+                            id="sessionProgressCount">
+                            0 / 0
+                        </span>
+
+                    </div>
+
+
+                    <div class="session-progress-track">
+                        <div
+                            class="session-progress-fill"
+                            id="sessionProgressFill">
+                        </div>
+                    </div>
+
+
+                    <div class="frame-instruction" id="frameInstruction">
+                        Preparing your photo session...
+                    </div>
+
+
+                    <div
+                        id="sessionCompleteMessage"
+                        class="session-complete-message"
+                        hidden>
+                        ✨ Your photos are ready! Taking you to photo selection...
+                    </div>
+
+                </section>
+
+
+                <!-- AI GESTURE CONTROL -->
+
+                <section class="gesture-panel">
+
+                    <div class="gesture-panel-top">
+
+                        <div>
+                            <span class="section-label">AI GESTURE CONTROL</span>
+                        </div>
+
+                      <div class="gesture-auto-label">
+                        <span class="gesture-status-dot"></span>
+                       
+                      </div>
+                    </div>
+
+
+                    <!-- MODE SELECTOR -->
+
+                    <div class="gesture-mode-section">
+
+                        <span class="gesture-mode-label">
+                            SHOOTING MODE
+                        </span>
+
+                        <div class="gesture-mode-switch">
+
+                            <button
+                                type="button"
+                                class="gesture-mode-button active"
+                                id="normalModeButton"
+                                aria-pressed="true">
+                                Normal
+                            </button>
+
+                            <button
+                                type="button"
+                                class="gesture-mode-button"
+                                id="fastModeButton"
+                                aria-pressed="false">
+                                YASSSS
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="gesture-status" id="gestureStatus">
+                        <span class="gesture-status-dot"></span>
+
+                        <span id="gestureStatusText">
+                            AI gesture control is off.
+                        </span>
+                    </div>
+
+
+                    <!-- NORMAL MODE GUIDE -->
+
+                    <div class="gesture-guide" id="normalGestureGuide">
+
+                        <div class="gesture-item">
+                            <span class="gesture-symbol">✊🏻</span>
+                            <strong>0s</strong>
+                        </div>
+
+                        <div class="gesture-item">
+                            <span class="gesture-symbol">👌🏻</span>
+                            <strong>3s</strong>
+                        </div>
+
+                        <div class="gesture-item">
+                            <span class="gesture-symbol">🤘🏻</span>
+                            <strong>5s</strong>
+                        </div>
+
+                        <div class="gesture-item">
+                            <span class="gesture-symbol">🖐🏻</span>
+                            <strong>10s</strong>
+                        </div>
+
+                        <div class="gesture-item">
+                            <span class="gesture-symbol">✌🏻</span>
+                            <strong>Capture</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- FAST MODE GUIDE -->
+
+                    <div class="gesture-guide fast-gesture-guide" id="fastGestureGuide" hidden>
+
+                       <div class="gesture-item">
+        <span class="gesture-symbol">✊🏻</span>
+        <strong>0s</strong>
+    </div>
+
+    <div class="gesture-item">
+        <span class="gesture-symbol">👌🏻</span>
+        <strong>3s</strong>
+    </div>
+
+    <div class="gesture-item">
+        <span class="gesture-symbol">🤘🏻</span>
+        <strong>5s</strong>
+    </div>
+
+    <div class="gesture-item">
+        <span class="gesture-symbol">🖐🏻</span>
+        <strong>10s</strong>
+    </div>
+
+    <div class="gesture-item">
+        <span class="gesture-symbol">✌🏻</span>
+        <strong>Start session</strong>
+    </div>
+
+    <p class="fast-guide-note">
+        Choose your countdown first. Once you show a peace sign,
+        all photos will be taken automatically using that timer.
+    </p>
+
+</div>
+
+                </section>
+
+
+                <!-- TIPS -->
+
+                <div class="sidebar-card tips-card">
+                    <p>halliekwan</p>
+                    <div class="tips-decoration">✿</div>
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <a href="../index.html" class="logo">
+            photo<span>booth.</span>
+        </a>
+
+        <p>A little space for your favourite moments.</p>
+
+        <span>
+            ©️ <span id="currentYear"></span> photobooth.
+        </span>
+
+    </footer>
+
+
+    <script src="../js/app.js"></script>
+    <script src="../js/gestures.js"></script>
+    <script src="../js/camera.js"></script>
+
+</body>
+</html>

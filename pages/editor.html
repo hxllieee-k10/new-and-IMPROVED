@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor — photobooth.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/editor.css">
+</head>
+
+<body class="editor-page">
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            photo<span>booth.</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="templates.html" class="nav-link">Setup</a>
+            <a href="studio.html" class="nav-link">Studio</a>
+            <a href="gallery.html" class="nav-link">Wall</a>
+        </nav>
+    </header>
+
+    <main class="editor-main">
+
+        <section class="editor-heading">
+            <span class="step-label">STEP 4 OF 5</span>
+            <h1>Make it yours.</h1>
+            <p>Give your photostrip its finishing touches.</p>
+        </section>
+
+        <section class="editor-workspace">
+
+            <!-- PREVIEW -->
+
+            <div class="preview-section">
+                <div class="preview-topline">
+                    <span>YOUR PHOTO STRIP</span>
+                    <span id="previewLayoutName">Classic Strip</span>
+                </div>
+
+                <div class="preview-stage">
+                    <div id="stripPreview" class="strip-preview theme-vintage">
+
+                        <div class="strip-brand">
+                            <div class="strip-wordmark">
+                                <span>photo</span><span>booth.</span>
+                            </div>
+                            <div class="strip-club">PCGHS STEM CLUB</div>
+                        </div>
+
+                        <div id="stripPhotos" class="strip-photos"></div>
+
+                        <div id="stripCaption" class="strip-caption">
+                            <span id="captionPreview">caption</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <p class="preview-hint">
+                    Your finished strip will look like this when downloaded.
+                </p>
+            </div>
+
+            <!-- EDITING CONTROLS -->
+
+            <aside class="editor-controls">
+
+                <!-- 01 BACKGROUND -->
+
+                <section class="control-card">
+                    <div class="control-heading">
+                        <span class="control-number">01</span>
+                        <div>
+                            <h2>Background</h2>
+                            <p>Choose a colour for your strip.</p>
+                        </div>
+                    </div>
+
+                    <div class="colour-control">
+                        <label for="backgroundColour">Background colour</label>
+                        <div class="colour-input-wrap">
+                            <input type="color" id="backgroundColour" value="#fff5ef">
+                            <span id="backgroundColourText">#FFF5EF</span>
+                        </div>
+                    </div>
+
+                    <div class="preset-colours" id="backgroundPresets">
+                        <button type="button" style="--swatch:#fff5ef" data-colour="#fff5ef" aria-label="Cream"></button>
+                        <button type="button" style="--swatch:#f4e4df" data-colour="#f4e4df" aria-label="Blush"></button>
+                        <button type="button" style="--swatch:#eadcc8" data-colour="#eadcc8" aria-label="Beige"></button>
+                        <button type="button" style="--swatch:#e7e7e7" data-colour="#e7e7e7" aria-label="Grey"></button>
+                        <button type="button" style="--swatch:#dce8ef" data-colour="#dce8ef" aria-label="Blue"></button>
+                        <button type="button" style="--swatch:#e4eadf" data-colour="#e4eadf" aria-label="Sage"></button>
+                    </div>
+                    <button type="button" id="restoreColoursButton" class="restore-colours-button">
+                        <span>↻</span> Restore original colours
+                    </button>
+                </section>
+
+                <!-- 02 CAPTION -->
+
+                <section class="control-card">
+                    <div class="control-heading">
+                        <span class="control-number">02</span>
+                        <div>
+                            <h2>Caption</h2>
+                            <p>Add a little message to your strip.</p>
+                        </div>
+                    </div>
+
+                    <label class="field-label" for="captionText">Your caption</label>
+                    <input
+                        type="text"
+                        id="captionText"
+                        maxlength="60"
+                        placeholder="e.g. our little moments"
+                        value="caption"
+                    >
+
+                    <div class="colour-control caption-colour-control">
+                        <label for="captionColour">Caption colour</label>
+                        <div class="colour-input-wrap">
+                            <input type="color" id="captionColour" value="#8f665c">
+                            <span id="captionColourText">#8F665C</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 03 FILTERS — FINAL STEP -->
+
+                <section class="control-card filter-card">
+                    <div class="control-heading">
+                        <span class="control-number">03</span>
+                        <div>
+                            <h2>Photo filters</h2>
+                            <p>Choose the final look for your photos.</p>
+                        </div>
+                    </div>
+
+                    <div class="filter-options">
+
+                        <button type="button" class="filter-option active" data-filter="original">
+                            <span class="filter-sample original-sample"></span>
+                            <span>Original</span>
+                        </button>
+
+                        <button type="button" class="filter-option" data-filter="bw">
+                            <span class="filter-sample bw-sample"></span>
+                            <span>B&W</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ACTIONS -->
+
+                <div class="editor-actions">
+                    <button type="button" id="downloadButton" class="primary-action">
+                        Download photostrip
+                    </button>
+
+                    <button type="button" id="saveButton" class="secondary-action">
+                        Save to Photobooth Wall
+                    </button>
+
+                    <a href="select.html" class="back-link">← Back to photo selection</a>
+                </div>
+
+                <p id="editorMessage" class="editor-message" aria-live="polite"></p>
+
+            </aside>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <span>photobooth.</span>
+        <span>PCGHS STEM CLUB</span>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/editor.js"></script>
+
+</body>
+</html>

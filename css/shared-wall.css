@@ -1,0 +1,665 @@
+/* =====================================
+   PHOTOBOOTH — SHARED MEMORY WALL
+   Original scrapbook wall appearance
+   Public viewer: read-only + flippable
+===================================== */
+
+.wall-shared-page {
+    min-height: 100vh;
+    background: #F8F3F1;
+    color: #493C39;
+    font-family: "DM Sans", sans-serif;
+}
+
+.wall-shared-content {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+}
+
+.wall-state {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 8% 20%, rgba(238,193,199,.30), transparent 30%),
+        radial-gradient(ellipse at 92% 38%, rgba(238,211,184,.32), transparent 30%),
+        radial-gradient(ellipse at 55% 85%, rgba(216,205,232,.25), transparent 35%),
+        #F8F3F1;
+}
+
+/* Heading — matching the original Wall */
+
+.wall-heading {
+    position: relative;
+    z-index: 2;
+    padding: 65px 20px 30px;
+    text-align: center;
+}
+
+.wall-eyebrow {
+    color: #BD7D8C;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.wall-heading h1 {
+    margin: 12px 0 9px;
+    color: #493C39;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 600;
+}
+
+.wall-heading > p {
+    margin: 0;
+    color: #A18C84;
+    font-size: 13px;
+}
+
+.wall-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 8px 15px;
+    border: 1px solid #EADFD9;
+    border-radius: 30px;
+    background: rgba(255,255,255,.55);
+    color: #91766E;
+    font-size: 10px;
+}
+
+.wall-meta-dot {
+    color: #D2B7B1;
+}
+
+/* Original wall decorations */
+
+.wall-decoration {
+    position: absolute;
+    z-index: 0;
+    color: #D99DA9;
+    opacity: .65;
+    pointer-events: none;
+    user-select: none;
+}
+
+.wall-decoration-one {
+    top: 260px;
+    left: 8%;
+    font-size: 35px;
+}
+
+.wall-decoration-two {
+    top: 550px;
+    right: 9%;
+    color: #C1A9D7;
+    font-size: 42px;
+}
+
+.wall-decoration-three {
+    top: 980px;
+    left: 12%;
+    color: #E7B69D;
+    font-size: 27px;
+}
+
+/* Scattered memory wall */
+
+.shared-wall-gallery {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-around;
+    gap: 65px 35px;
+    width: 100%;
+    min-height: 500px;
+    padding: 55px clamp(20px, 7vw, 100px) 100px;
+}
+
+.wall-strip {
+    position: relative;
+    flex: 0 0 175px;
+    width: 175px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    transform: rotate(var(--rotation, 0deg));
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .25s ease;
+    animation: sharedPhotoAppear .45s ease both;
+}
+
+.wall-strip:hover {
+    z-index: 10;
+    transform: rotate(0deg) translateY(-7px) scale(1.04);
+}
+
+.wall-strip:focus-visible {
+    outline: 2px solid #BD7D8C;
+    outline-offset: 7px;
+    border-radius: 3px;
+}
+
+.wall-strip-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 5px 14px rgba(81,56,48,.12);
+}
+
+/* Tape */
+
+.wall-tape {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    z-index: 2;
+    width: 54px;
+    height: 20px;
+    transform: translateX(-50%) rotate(-4deg);
+    background: rgba(235,221,199,.85);
+    box-shadow: 0 2px 4px rgba(70,50,40,.06);
+    pointer-events: none;
+}
+
+.wall-tape.tape-pink {
+    background: rgba(234,208,207,.90);
+}
+
+.wall-tape.tape-white {
+    background: rgba(255,255,255,.90);
+}
+
+.wall-tape.tape-peach {
+    background: rgba(244,207,184,.90);
+}
+
+.wall-tape.tape-lavender {
+    background: rgba(218,207,235,.90);
+}
+
+.wall-tape.tape-yellow {
+    background: rgba(245,226,164,.90);
+}
+
+/* Caption and date */
+
+.wall-strip-info {
+    padding-top: 9px;
+    text-align: center;
+}
+
+.wall-strip-caption {
+    color: #A96879;
+    font-family: "Playfair Display", serif;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.wall-strip-date,
+.wall-strip-time {
+    font-size: 10px;
+    font-family: "Playfair Display", serif;
+    color: #947C78;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.wall-strip-date {
+    margin-top: 2px;
+}
+
+.wall-strip-time {
+    margin-top: 1px;
+}
+
+/* Empty / error states */
+
+.shared-wall-empty {
+    width: 100%;
+    padding: 70px 20px;
+    color: #A18C84;
+    text-align: center;
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+}
+
+/* Footer */
+
+.shared-wall-footer {
+    position: relative;
+    z-index: 1;
+    padding: 10px 20px 45px;
+    color: #A18C84;
+    text-align: center;
+}
+
+.shared-wall-footer > span {
+    display: block;
+    margin-bottom: 8px;
+    color: #D99DA9;
+    font-size: 23px;
+}
+
+.shared-wall-footer p {
+    margin: 0 0 8px;
+    font-family: "Playfair Display", serif;
+    font-size: 14px;
+}
+
+.shared-wall-footer small {
+    color: #B5A29B;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+
+/* =====================================
+   READ-ONLY PHOTO VIEWER
+   Original Gallery flip-card design
+===================================== */
+
+.shared-strip-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(45,34,31,.65);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.shared-strip-modal.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.shared-modal-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(410px, 100%);
+    max-height: 94vh;
+    padding: 22px;
+    border-radius: 14px;
+    background: #FBF7F4;
+    overflow-y: auto;
+    text-align: center;
+    animation: sharedModalAppear .2s ease;
+}
+
+.shared-modal-close {
+    position: absolute;
+    top: 7px;
+    right: 12px;
+    z-index: 5;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: #765C53;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.shared-flip-hint {
+    margin: 5px 0 8px;
+    color: #A18C84;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+/* ORIGINAL CARD DIMENSIONS */
+
+.modal-photo-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 8px auto 12px;
+    perspective: 1200px;
+}
+
+.flip-card {
+    position: relative;
+    flex: 0 0 auto;
+    width: min(260px, 100%);
+    height: 390px;
+    perspective: 1200px;
+    box-sizing: border-box;
+    container-type: size;
+}
+
+.flip-card-inner {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    transition: transform .65s cubic-bezier(.2,.7,.2,1);
+}
+
+.flip-card.is-flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 7px 20px rgba(50,35,30,.13);
+}
+
+/* FRONT */
+
+.flip-card-front {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+}
+
+.shared-viewer-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    box-shadow: none;
+}
+
+/* BACK — ORIGINAL GRADIENT */
+
+.flip-card-back {
+    display: block;
+    padding: 0;
+    transform: rotateY(180deg);
+    color: #493C39;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 12%,
+            rgba(244,210,216,.95),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 90% 20%,
+            rgba(246,222,201,.90),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 78% 90%,
+            rgba(218,207,235,.90),
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            #FFF9F6 0%,
+            #F8EDEF 48%,
+            #F1EAF6 100%
+        );
+}
+
+/* ORIGINAL BRAND POSITIONING */
+
+.back-brand {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+}
+
+.back-wordmark {
+    position: absolute;
+    top: 12cqb;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
+
+    color: #302C2C;
+    font-family: "Playfair Display", serif;
+    font-size: 6.3333cqi;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.back-wordmark span {
+    color: #BD7D8C;
+}
+
+.back-brand small {
+    position: absolute;
+    top: 17cqb;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
+
+    color: #947C78;
+    font-family: Arial, sans-serif;
+    font-size: 2.3333cqi;
+    font-weight: 600;
+    letter-spacing: .2222cqi;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ORIGINAL PERSONAL DETAILS POSITIONING */
+
+.back-message-area {
+    position: absolute;
+    top: 53%;
+    left: 12%;
+    width: 76%;
+    transform: translateY(-50%);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 2.222cqi;
+    padding: 0;
+    overflow: hidden;
+    text-align: center;
+}
+
+.back-message-area h2 {
+    max-width: 100%;
+    margin: 0;
+
+    color: #765C64;
+    font-family: "Playfair Display", serif;
+    font-size: 7.222cqi;
+    font-weight: 500;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.back-message-area p {
+    max-width: 100%;
+    margin: 0;
+
+    color: #806F75;
+    font-family: Arial, sans-serif;
+    font-size: 4.778cqi;
+    font-weight: 400;
+    line-height: 1.65;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.back-message-area h2:empty,
+.back-message-area p:empty {
+    display: none;
+}
+
+/* BUTTONS */
+
+.shared-viewer-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    margin: 4px auto 8px;
+    padding: 9px 17px;
+    border: 1px solid #E8C8CE;
+    border-radius: 30px;
+    background: #F8EDEF;
+    color: #A96879;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.shared-viewer-button:hover {
+    background: #F4E1E3;
+    transform: translateY(-1px);
+}
+
+.shared-viewer-button.primary {
+    border-color: #BD7D8C;
+    background: #BD7D8C;
+    color: #fff;
+}
+
+/* ANIMATION */
+
+@keyframes sharedModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .shared-modal-content {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flip-card-inner,
+    .shared-strip-modal {
+        transition: none;
+    }
+
+    .shared-modal-content {
+        animation: none;
+    }
+}
+
+
+
+/* Animations */
+
+@keyframes sharedPhotoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) rotate(var(--rotation, 0deg));
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--rotation, 0deg));
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .wall-heading {
+        padding: 48px 18px 20px;
+    }
+
+    .wall-heading h1 {
+        font-size: clamp(34px, 10vw, 46px);
+    }
+
+    .shared-wall-gallery {
+        justify-content: space-evenly;
+        gap: 48px 18px;
+        padding: 42px 14px 75px;
+    }
+
+    .wall-strip {
+        flex-basis: 145px;
+        width: 145px;
+    }
+
+    .wall-tape {
+        width: 47px;
+        height: 18px;
+    }
+
+    .wall-decoration-one {
+        left: 4%;
+    }
+
+    .wall-decoration-two {
+        right: 4%;
+    }
+
+    .shared-strip-modal {
+        padding: 12px;
+    }
+
+    .shared-modal-content {
+        padding: 42px 14px 17px;
+        border-radius: 16px;
+    }
+
+   
+}
+
+@media (max-width: 360px) {
+    .wall-strip {
+        flex-basis: 128px;
+        width: 128px;
+    }
+
+    .shared-wall-gallery {
+        gap: 42px 12px;
+    }
+}
+
