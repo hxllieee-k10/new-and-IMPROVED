@@ -601,6 +601,81 @@ if (elements.restoreColoursButton) {
             );
         }
 
+/* =====================================
+   RELIABLE BLACK & WHITE PROCESSING
+   Pixel-based grayscale conversion
+===================================== */
+
+function drawBlackAndWhiteImage(
+    ctx,
+    image,
+    x,
+    y,
+    width,
+    height
+) {
+    const offscreen = document.createElement("canvas");
+
+    offscreen.width = Math.max(1, Math.ceil(width));
+    offscreen.height = Math.max(1, Math.ceil(height));
+
+    const offscreenCtx = offscreen.getContext("2d", {
+        willReadFrequently: true
+    });
+
+    if (!offscreenCtx) {
+        throw new Error("Could not process the photo filter.");
+    }
+
+    // Draw the cropped photo first.
+    drawCroppedImage(
+        offscreenCtx,
+        image,
+        0,
+        0,
+        offscreen.width,
+        offscreen.height
+    );
+
+    // Read the actual image pixels.
+    const imageData = offscreenCtx.getImageData(
+        0,
+        0,
+        offscreen.width,
+        offscreen.height
+    );
+
+    const pixels = imageData.data;
+
+    // Convert every pixel to grayscale.
+    for (let i = 0; i < pixels.length; i += 4) {
+        const red = pixels[i];
+        const green = pixels[i + 1];
+        const blue = pixels[i + 2];
+
+        const grayscale =
+            0.299 * red +
+            0.587 * green +
+            0.114 * blue;
+
+        pixels[i] = grayscale;
+        pixels[i + 1] = grayscale;
+        pixels[i + 2] = grayscale;
+    }
+
+    // Write the grayscale pixels back.
+    offscreenCtx.putImageData(imageData, 0, 0);
+
+    // Draw the finished grayscale image onto the main canvas.
+    ctx.drawImage(
+        offscreen,
+        x,
+        y,
+        width,
+        height
+    );
+}
+
         /* =====================================
            PHOTO POSITIONS
         ===================================== */
@@ -907,44 +982,65 @@ if (elements.restoreColoursButton) {
                 photos.map((photo) => loadImage(photo.image))
             );
 
-            /* DRAW PHOTOS */
+/* =====================================
+   DRAW PHOTOS
+   Mobile-compatible filter rendering
+===================================== */
 
-            positions.forEach((position, index) => {
-                const x = padding + position.x;
-                const y = photosTop + position.y;
+positions.forEach((position, index) => {
+    const x = padding + position.x;
+    const y = photosTop + position.y;
 
-                ctx.save();
+    ctx.save();
 
-                ctx.filter =
-                    FILTERS[state.filter] || "none";
+    if (state.filter === "bw") {
 
-                drawCroppedImage(
-                    ctx,
-                    images[index],
-                    x,
-                    y,
-                    position.width,
-                    position.height
-                );
+        // Apply grayscale directly to the image pixels.
+        drawBlackAndWhiteImage(
+            ctx,
+            images[index],
+            x,
+            y,
+            position.width,
+            position.height
+        );
 
-                ctx.restore();
+    } else {
 
-                if (state.border === "white") {
-                    ctx.save();
+        // Retain existing filters.
+        ctx.filter =
+            FILTERS[state.filter] || "none";
 
-                    ctx.strokeStyle = "#ffffff";
-                    ctx.lineWidth = 12;
+        drawCroppedImage(
+            ctx,
+            images[index],
+            x,
+            y,
+            position.width,
+            position.height
+        );
+    }
 
-                    ctx.strokeRect(
-                        x + 6,
-                        y + 6,
-                        position.width - 12,
-                        position.height - 12
-                    );
+    ctx.restore();
 
-                    ctx.restore();
-                }
-            });
+    // Preserve the existing white border.
+    if (state.border === "white") {
+        ctx.save();
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 12;
+
+        ctx.strokeRect(
+            x + 6,
+            y + 6,
+            position.width - 12,
+            position.height - 12
+        );
+
+        ctx.restore();
+    }
+});
+
 
             /* CAPTION */
 
